@@ -1,0 +1,19 @@
+# Xcode
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.app/
+
+# Local Firebase configuration and credentials
+GoogleService-Info.plist
+*.mobileprovision
+*.p12
+*.cer
+AuthKey_*.p8
+.env
+.env.*
+
+# XcodeGen generated project is reproducible
