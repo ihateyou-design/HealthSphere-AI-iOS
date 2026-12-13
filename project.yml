@@ -1,0 +1,35 @@
+name: HealthSphereAI
+options:
+  bundleIdPrefix: com.healthsphere.ai
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    PRODUCT_BUNDLE_IDENTIFIER: com.healthsphere.ai.ios
+    TARGETED_DEVICE_FAMILY: "1,2"
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "HealthSphere AI uses Bluetooth to connect to your HealthCheck Station and display its temperature reading."
+    INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads: NO
+    GENERATE_INFOPLIST_FILE: YES
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 11.0.0
+targets:
+  HealthSphereAI:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        INFOPLIST_KEY_CFBundleDisplayName: HealthSphere AI
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
+    scheme:
+      testTargets: []
