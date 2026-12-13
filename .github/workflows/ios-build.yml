@@ -28,7 +28,15 @@ jobs:
 
       - name: Build for iOS Simulator
         run: |
-          xcodebuild             -project HealthSphereAI.xcodeproj             -scheme HealthSphereAI             -sdk iphonesimulator             -configuration Debug             -destination 'generic/platform=iOS Simulator'             CODE_SIGNING_ALLOWED=NO             build
+          xcodebuild \
+            -project HealthSphereAI.xcodeproj \
+            -scheme HealthSphereAI \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
 
       - name: Upload simulator app
         uses: actions/upload-artifact@v4
